@@ -1,0 +1,3 @@
+com\storeflow\StoreFlowApplication.class
+com\storeflow\config\CoreConfig.class
+com\storeflow\config\SecurityConfig.class
