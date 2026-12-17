@@ -5,6 +5,7 @@ import com.storeflow.domain.entity.StockItem;
 import com.storeflow.domain.entity.StockMovement;
 import com.storeflow.domain.enums.CountStatus;
 import com.storeflow.dsa.IndexedMaxHeap;
+import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -18,6 +19,7 @@ import java.util.Objects;
  * Xử lý toàn bộ nghiệp vụ quản lý kho hàng, nhập/xuất, kiểm đếm
  * và cảnh báo mặt hàng thiếu hụt ưu tiên cao nhất (SC2).
  */
+@Service
 public class InventoryService {
 
     /** Lưu trữ danh sách mặt hàng theo mã (itemId -> StockItem). */
@@ -217,4 +219,5 @@ public class InventoryService {
             }
         }
     }
+
 }
