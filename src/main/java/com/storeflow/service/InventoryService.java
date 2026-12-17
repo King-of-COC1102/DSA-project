@@ -183,4 +183,38 @@ public class InventoryService {
         }
         return task;
     }
+
+    public synchronized List<StockItem> getAllItems() {
+        return new ArrayList<>(itemsById.values());
+    }
+
+    public synchronized List<StockCountTask> getAllCountTasks() {
+        return new ArrayList<>(countTasksById.values());
+    }
+
+    public synchronized void restoreFromSnapshot(List<StockItem> items,
+                                                 List<StockMovement> restoredMovements,
+                                                 List<StockCountTask> tasks) {
+        itemsById.clear();
+        movements.clear();
+        countTasksById.clear();
+        while (!shortageHeap.isEmpty()) {
+            shortageHeap.remove(shortageHeap.peek().getId());
+        }
+
+        if (items != null) {
+            for (StockItem item : items) {
+                itemsById.put(item.getId(), item);
+                refreshShortageHeap(item);
+            }
+        }
+        if (restoredMovements != null) {
+            movements.addAll(restoredMovements);
+        }
+        if (tasks != null) {
+            for (StockCountTask task : tasks) {
+                countTasksById.put(task.getId(), task);
+            }
+        }
+    }
 }
