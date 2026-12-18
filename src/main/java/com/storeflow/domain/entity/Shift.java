@@ -10,14 +10,8 @@ public class Shift {
     private final int capacity;
     private List<String> confirmedIds;
 
-    public Shift(String id, LocalDate date, int slot, int capacity) {
-        this(id, date, slot, capacity, List.of());
-    }
-
-    public Shift(String id, LocalDate date, int slot, int capacity, List<String> confirmedIds) {
-        if (capacity < 1 || capacity > 2) {
-            throw new IllegalArgumentException("Capacity must be 1 or 2");
-        }
+    public Shift(String id, LocalDate date, int slot, int capacity, List<String> confirmedIds)
+    {
         this.id = id;
         this.date = date;
         this.slot = slot;
