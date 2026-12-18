@@ -12,6 +12,7 @@ import java.util.Objects;
 public class StockCountTask {
     /** Mã định danh duy nhất của phiếu kiểm đếm (ví dụ: "CNT001"). */
     private final String id;
+    private final String shiftId;
 
     /** Mã của mặt hàng cần kiểm đếm (liên kết với {@link StockItem#getId()}). */
     private final String itemId;
@@ -44,16 +45,23 @@ public class StockCountTask {
      * @param createdAt            thời điểm tạo phiếu (không được null)
      */
     public StockCountTask(String id, String itemId, String assignedToEmployeeId, long expectedVersion, Instant createdAt) {
+        this(id, null, itemId, assignedToEmployeeId, expectedVersion, createdAt);
+    }
+
+    public StockCountTask(String id, String shiftId, String itemId, String assignedToEmployeeId,
+                          long expectedVersion, Instant createdAt) {
+        this.shiftId = shiftId;
         this.id = Objects.requireNonNull(id, "id must not be null");
         this.itemId = Objects.requireNonNull(itemId, "itemId must not be null");
         this.assignedToEmployeeId = Objects.requireNonNull(assignedToEmployeeId, "assignedToEmployeeId must not be null");
         this.expectedVersion = expectedVersion;
-        this.status = CountStatus.PENDING;
+        this.status = shiftId == null ? CountStatus.PENDING : CountStatus.ASSIGNED;
         this.createdAt = Objects.requireNonNull(createdAt, "createdAt must not be null");
         this.updatedAt = createdAt;
     }
 
     // Các hàm Getter / Setter để đọc và cập nhật thông tin phiếu kiểm đếm
+    public String getShiftId() { return shiftId; }
     public String getId() { return id; }
     public String getItemId() { return itemId; }
     public String getAssignedToEmployeeId() { return assignedToEmployeeId; }

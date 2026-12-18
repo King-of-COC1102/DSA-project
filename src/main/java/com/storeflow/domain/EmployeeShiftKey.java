@@ -1,4 +1,3 @@
 package com.storeflow.domain;
 
-public class EmployeeShiftKey {
-}
+public record EmployeeShiftKey(String employeeId, String shiftId) {}

@@ -24,6 +24,7 @@ public class StockItem {
 
     /** Số phiên bản của mặt hàng (tăng lên mỗi khi tồn kho thay đổi, dùng để kiểm tra xung đột khi kiểm đếm). */
     private long version;
+    private boolean active = true;
 
     /** Thời điểm cập nhật thông tin mặt hàng gần nhất. */
     private Instant updatedAt;
@@ -57,6 +58,8 @@ public class StockItem {
     public void setQuantity(long quantity) { this.quantity = quantity; }
     public long getMinThreshold() { return minThreshold; }
     public void setMinThreshold(long minThreshold) { this.minThreshold = minThreshold; }
+    public boolean isActive() { return active; }
+    public void setActive(boolean active) { this.active = active; }
     public long getVersion() { return version; }
     public void setVersion(long version) { this.version = version; }
     public Instant getUpdatedAt() { return updatedAt; }

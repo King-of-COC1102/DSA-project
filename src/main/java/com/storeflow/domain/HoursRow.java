@@ -1,4 +1,3 @@
 package com.storeflow.domain;
 
-public class HoursRow {
-}
+public record HoursRow(String employeeId, long totalSeconds) {}

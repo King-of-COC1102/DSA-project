@@ -1,4 +1,3 @@
 package com.storeflow.domain;
 
-public class HeapEntry {
-}
+public record HeapEntry(String itemId, long shortage, long minimum) {}

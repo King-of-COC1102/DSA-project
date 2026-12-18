@@ -1,4 +1,3 @@
 package com.storeflow.domain;
 
-public class EmployeeView {
-}
+public record EmployeeView(String id, String name, boolean active) {}

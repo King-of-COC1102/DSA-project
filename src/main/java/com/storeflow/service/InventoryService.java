@@ -114,7 +114,7 @@ public class InventoryService {
         if (!Objects.equals(task.getAssignedToEmployeeId(), employeeId)) {
             throw new SecurityException("Nhân viên không được phân công phiếu này");
         }
-        if (task.getStatus() != CountStatus.PENDING) {
+        if (task.getStatus() != CountStatus.PENDING && task.getStatus() != CountStatus.ASSIGNED) {
             throw new IllegalStateException("Chỉ có thể nộp phiếu đang ở trạng thái PENDING");
         }
 
@@ -163,7 +163,7 @@ public class InventoryService {
      * hoặc xóa khỏi Heap nếu đã đủ hàng.
      */
     private void refreshShortageHeap(StockItem item) {
-        if (item.getShortageRatio() > 0) {
+        if (item.isActive() && item.getShortageRatio() > 0) {
             shortageHeap.upsert(item.getId(), item);
         } else {
             shortageHeap.remove(item.getId());

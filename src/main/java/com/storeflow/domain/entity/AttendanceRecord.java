@@ -1,4 +1,6 @@
 package com.storeflow.domain.entity;
+import com.storeflow.domain.enums.AttendanceStatus;
+
 import java.time.Instant;
 
 public class AttendanceRecord {
