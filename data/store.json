@@ -1,1 +1,26 @@
-{}
+{
+  "savedAt" : "2026-12-21T07:25:40.113105200Z",
+  "stockItems" : [ {
+    "id" : "SP01",
+    "name" : "Cà Phê",
+    "unit" : "gói",
+    "quantity" : 3,
+    "minThreshold" : 1,
+    "version" : 0,
+    "active" : true,
+    "updatedAt" : "2026-12-21T07:22:31.798648800Z",
+    "shortageRatio" : 0.0
+  }, {
+    "id" : "SP02",
+    "name" : "cà phê",
+    "unit" : "gói",
+    "quantity" : 3,
+    "minThreshold" : 9,
+    "version" : 0,
+    "active" : true,
+    "updatedAt" : "2026-12-21T07:25:38.365429200Z",
+    "shortageRatio" : 0.6666666666666666
+  } ],
+  "stockMovements" : [ ],
+  "stockCountTasks" : [ ]
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>StoreFlow - Quản lý Kho</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav>
+    <a href="/index.html">Trang chủ</a>
+    <a href="/employee.html">Nhân viên</a>
+    <a href="/attendance.html">Chấm công</a>
+    <a href="/shift.html">Ca làm</a>
+    <a href="/report.html">Báo cáo</a>
+    <a href="/inventory.html" class="active">Kho hàng</a>
+</nav>
+
+<h1>Quản lý Kho hàng & Kiểm kê (SC2)</h1>
+
+<div class="card">
+    <h3>1. Cảnh báo & Lưu trữ</h3>
+    <button class="btn-warn" onclick="getTopShortage()">Xem hàng thiếu nhất</button>
+    <button onclick="saveSnapshot()">Lưu xuống store.json</button>
+</div>
+
+<div class="card">
+    <h3>2. Thêm mặt hàng mới</h3>
+    <input id="addId" placeholder="Mã hàng (VD: SP01)">
+    <input id="addName" placeholder="Tên hàng (VD: Cà phê)">
+    <input id="addUnit" placeholder="Đơn vị (VD: gói)">
+    <input id="addQty" type="number" placeholder="Số lượng">
+    <input id="addMin" type="number" placeholder="Định mức tối thiểu">
+    <button onclick="addItem()">Thêm hàng</button>
+</div>
+
+<div class="card">
+    <h3>3. Nhập / Xuất kho</h3>
+    <input id="movId" placeholder="Mã GD (VD: M01)">
+    <input id="movItemId" placeholder="Mã hàng (VD: SP01)">
+    <input id="movDelta" type="number" placeholder="Số lượng (+ nhập, - xuất)">
+    <input id="movReason" placeholder="Lý do">
+    <input id="movActor" placeholder="Mã người làm (VD: NV01)">
+    <button onclick="recordMovement()">Ghi nhận</button>
+</div>
+
+<div class="card">
+    <h3>4. Kiểm đếm kho</h3>
+    <div>
+        <input id="cntTaskId" placeholder="Mã phiếu (VD: T01)">
+        <input id="cntItemId" placeholder="Mã hàng (VD: SP01)">
+        <input id="cntEmpId" placeholder="Mã NV (VD: NV01)">
+        <button onclick="createCount()">Tạo phiếu</button>
+    </div>
+    <div>
+        <input id="subTaskId" placeholder="Mã phiếu (T01)">
+        <input id="subEmpId" placeholder="Mã NV (NV01)">
+        <input id="subQty" type="number" placeholder="Số lượng đếm được">
+        <button onclick="submitCount()">Nộp kết quả</button>
+    </div>
+    <div>
+        <input id="appTaskId" placeholder="Mã phiếu cần duyệt (T01)">
+        <button onclick="approveCount()">Duyệt phiếu</button>
+    </div>
+</div>
+
+<h3>Kết quả từ Server:</h3>
+<pre id="output">Chưa có thao tác nào...</pre>
+
+<script src="/js/inventory.js"></script>
+</body>
+</html>
