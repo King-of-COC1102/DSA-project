@@ -4,24 +4,28 @@ import com.storeflow.domain.entity.StockCountTask;
 import com.storeflow.domain.entity.StockItem;
 import com.storeflow.domain.entity.StockMovement;
 import com.storeflow.service.InventoryService;
+import com.storeflow.service.SnapshotService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.IOException;
 import java.time.Instant;
 import java.util.Map;
 
 /**
  * REST Controller tiếp nhận các yêu cầu HTTP liên quan đến quản lý kho hàng,
- * nhập/xuất, kiểm đếm và cảnh báo hàng thiếu (SC2).
+ * nhập/xuất, kiểm đếm, cảnh báo hàng thiếu (SC2) và lưu trữ JSON.
  */
 @RestController
 @RequestMapping("/api/inventory")
 public class InventoryController {
 
     private final InventoryService inventoryService;
+    private final SnapshotService snapshotService;
 
-    public InventoryController(InventoryService inventoryService) {
+    public InventoryController(InventoryService inventoryService, SnapshotService snapshotService) {
         this.inventoryService = inventoryService;
+        this.snapshotService = snapshotService;
     }
 
     /**
@@ -104,5 +108,14 @@ public class InventoryController {
     public ResponseEntity<StockCountTask> approveCountTask(@PathVariable String taskId) {
         StockCountTask task = inventoryService.approveCountTask(taskId, Instant.now());
         return ResponseEntity.ok(task);
+    }
+
+    /**
+     * Lưu toàn bộ dữ liệu hiện tại xuống file data/store.json.
+     */
+    @PostMapping("/save")
+    public ResponseEntity<String> saveToDisk() throws IOException {
+        snapshotService.saveSnapshot(Instant.now());
+        return ResponseEntity.ok("Đã lưu dữ liệu xuống data/store.json thành công!");
     }
 }
