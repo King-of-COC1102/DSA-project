@@ -1,6 +1,7 @@
 com\storeflow\service\ReportServiceTest.class
 com\storeflow\persistence\JsonSnapshotRepositoryTest.class
 com\storeflow\service\SnapshotServiceTest.class
+com\storeflow\dsa\MergeSortTest$Total.class
 com\storeflow\dsa\AvlTreeTest.class
 com\storeflow\repository\StockRepositoryTest.class
 com\storeflow\service\ShiftServiceTest.class

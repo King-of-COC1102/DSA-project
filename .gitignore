@@ -29,3 +29,9 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### StoreFlow AI harness ###
+/AGENTS.md
+/.agents/skills/
+/.codex/agents/
+/docs/ai/

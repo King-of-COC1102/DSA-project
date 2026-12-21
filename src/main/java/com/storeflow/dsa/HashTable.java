@@ -120,14 +120,12 @@ public class HashTable<K, V> {
 
     // 6. Tìm kiếm theo key
     public V getValue(K key) {
-
         Entry<K, V> entry = findEntry(key);
         return entry == null ? null : entry.value;
     }
 
     // 7. Kiểm tra key tồn tại
     public boolean containsKey(K key) {
-
         return findEntry(key) != null;
     }
 
