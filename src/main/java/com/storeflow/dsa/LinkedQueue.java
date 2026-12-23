@@ -24,8 +24,12 @@ public class LinkedQueue<T> {
         return head == null;
     }
 
+    // Thêm phần tử vào cuối, nối với tail
     public void enqueue(T value) {
-        Node<T> node = new Node<>(Objects.requireNonNull(value, "Phần tử không được null"));
+        if (value == null) {
+            throw new IllegalArgumentException("Phần tử không được null");
+        }
+        Node<T> node = new Node<>(value);
         if (tail == null) {
             head = node;
         } else {
@@ -35,10 +39,12 @@ public class LinkedQueue<T> {
         size++;
     }
 
+    // Xem đỉnh (Head)
     public T peek() {
         return head == null ? null : head.value;
     }
 
+    // Xóa tử đầu và trả ra nó
     public T dequeue() {
         if (head == null) {
             return null;
@@ -52,7 +58,7 @@ public class LinkedQueue<T> {
     public boolean remove(T value) {
         Node<T> previous = null;
         for (Node<T> current = head; current != null; current = current.next) {
-            if (Objects.equals(current.value, value)) {
+            if (current.value.equals(value)) {
                 unlink(previous, current);
                 return true;
             }
@@ -61,10 +67,12 @@ public class LinkedQueue<T> {
         return false;
     }
 
+    // dùng chung cho cả dequeue và remove
     private void unlink(Node<T> previous, Node<T> current) {
+        // Xóa nút đầu
         if (previous == null) {
             head = current.next;
-        } else {
+        } else { // Xóa nút giữa
             previous.next = current.next;
         }
         // Khi xóa nút cuối, đuôi lùi về nút trước (null nếu hàng đợi vừa rỗng).
