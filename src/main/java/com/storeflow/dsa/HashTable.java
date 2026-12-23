@@ -33,12 +33,12 @@ public class HashTable<K, V> {
     // Theo dõi thay đổi cấu trúc khi duyệt - modification Count
     private int modCount;
 
-    // 1. Constructor mặc định
+    // Constructor mặc định
     public HashTable() {
         this(INITIAL_CAPACITY);
     }
 
-    // 2. Constructor truyền số lượng bucket
+    // Constructor truyền số lượng bucket
     public HashTable(int initialCapacity) {
 
         if (initialCapacity <= 0) {
@@ -50,7 +50,7 @@ public class HashTable<K, V> {
         buckets = createBuckets(initialCapacity);
     }
 
-    // 3. Khởi tạo các bucket rỗng
+    // 1. Khởi tạo các bucket rỗng
     private ArrayList<ArrayList<Entry<K, V>>> createBuckets(int capacity) {
 
         ArrayList<ArrayList<Entry<K, V>>> table
@@ -61,7 +61,7 @@ public class HashTable<K, V> {
         }
         return table;
     }
-    // tìm entry
+    // 2. tìm entry
     private Entry<K,V> findEntry(K key)
     {
         if  (key == null) {
@@ -74,7 +74,7 @@ public class HashTable<K, V> {
         }
         return null;
     }
-    // 4. Hàm tính vị trí bucket
+    // 3. Hàm tính vị trí bucket
     private int index(K key, int capacity) {
 
         if (key == null) {
@@ -88,7 +88,7 @@ public class HashTable<K, V> {
         return m;
     }
 
-    // 5. Thêm hoặc cập nhật phần tử
+    // 4. Thêm hoặc cập nhật phần tử
     public V put(K key, V value) {
 
         if (key == null) {
@@ -118,18 +118,18 @@ public class HashTable<K, V> {
         return null;
     }
 
-    // 6. Tìm kiếm theo key
+    // 5. Tìm kiếm theo key
     public V getValue(K key) {
         Entry<K, V> entry = findEntry(key);
         return entry == null ? null : entry.value;
     }
 
-    // 7. Kiểm tra key tồn tại
+    // 6. Kiểm tra key tồn tại
     public boolean containsKey(K key) {
         return findEntry(key) != null;
     }
 
-    // 8. Xóa phần tử theo key
+    // 7. Xóa phần tử theo key
     public V remove(K key) {
 
         if (key == null) {
@@ -148,7 +148,7 @@ public class HashTable<K, V> {
         }
         return null;
     }
-    // 9. Mở rộng và băm lại
+    // 8. Mở rộng và băm lại
     private void rehash() {
 
         // Tăng gấp đôi số bucket và ném ra lỗi nếu vượt int max value
@@ -182,7 +182,7 @@ public class HashTable<K, V> {
         // Giữ nguyên size
     }
 
-    // 10. Duyệt toàn bộ bảng băm và làm việc với từng entry (tùy nhu cầu)
+    // 9. Duyệt toàn bộ bảng băm và làm việc với từng entry (tùy nhu cầu)
     public void forEach(BiConsumer<K, V> action) {
 
         if (action == null)
@@ -195,7 +195,6 @@ public class HashTable<K, V> {
         for (var bucket : buckets) {
 
             for (var entry : bucket) {
-
                 action.accept(entry.key, entry.value);
 
                 // Phát hiện thêm, xóa trong lúc duyệt
@@ -206,27 +205,27 @@ public class HashTable<K, V> {
         }
     }
 
-    // 11. Lấy số lượng phần tử
+    // 10. Lấy số lượng phần tử
     public int size() {
         return size;
     }
 
-    // 12. Lấy số lượng bucket
+    // 11. Lấy số lượng bucket
     public int capacity() {
         return buckets.size();
     }
 
-    // 13. Tính hệ số tải hiện tại
+    // 12. Tính hệ số tải hiện tại
     public double loadFactor() {
         return (double) size / capacity();
     }
 
-    // 14. Kiểm tra bảng rỗng
+    // 13. Kiểm tra bảng rỗng
     public boolean isEmpty() {
         return size == 0;
     }
 
-    // 15. Xóa toàn bộ dữ liệu
+    // 14. Xóa toàn bộ dữ liệu
     public void clear() {
 
         if (isEmpty()) {
