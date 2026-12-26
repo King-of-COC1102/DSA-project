@@ -1,5 +1,6 @@
 package com.storeflow.persistence;
 
+import com.storeflow.domain.entity.Account;
 import com.storeflow.domain.entity.StockCountTask;
 import com.storeflow.domain.entity.StockItem;
 import com.storeflow.domain.entity.StockMovement;
@@ -14,6 +15,7 @@ import java.util.List;
  */
 public class StoreSnapshot {
 
+
     /** Thời điểm tạo bản chụp dữ liệu. */
     private Instant savedAt;
 
@@ -26,8 +28,9 @@ public class StoreSnapshot {
     /** Danh sách các phiếu kiểm đếm kho (TV4). */
     private List<StockCountTask> stockCountTasks = new ArrayList<>();
 
+    private List<Account> accounts = new ArrayList<>();
     // TODO: Sau khi TV1, TV2, TV3 chốt xong entity, bổ sung thêm danh sách
-    // employees, accounts, attendanceRecords, shifts, shiftRegistrations vào đây.
+    // employees, attendanceRecords, shifts, shiftRegistrations vào đây.
 
     /** Constructor mặc định bắt buộc phải có để Jackson đọc file JSON. */
     public StoreSnapshot() {
@@ -36,11 +39,14 @@ public class StoreSnapshot {
     public StoreSnapshot(Instant savedAt,
                          List<StockItem> stockItems,
                          List<StockMovement> stockMovements,
-                         List<StockCountTask> stockCountTasks) {
+                         List<StockCountTask> stockCountTasks,
+                         List<Account> accounts
+    ) {
         this.savedAt = savedAt;
         if (stockItems != null) this.stockItems = stockItems;
         if (stockMovements != null) this.stockMovements = stockMovements;
         if (stockCountTasks != null) this.stockCountTasks = stockCountTasks;
+        setAccounts(accounts);
     }
 
     public Instant getSavedAt() { return savedAt; }
@@ -54,4 +60,16 @@ public class StoreSnapshot {
 
     public List<StockCountTask> getStockCountTasks() { return stockCountTasks; }
     public void setStockCountTasks(List<StockCountTask> stockCountTasks) { this.stockCountTasks = stockCountTasks; }
+
+    public List<Account> getAccounts() {
+        return accounts;
+    }
+
+    public void setAccounts(List<Account> accounts) {
+        if (accounts == null) {
+            this.accounts = new ArrayList<>();
+        } else {
+            this.accounts = accounts;
+        }
+    }
 }

@@ -1,4 +1,16 @@
 {
+  "accounts" : [
+    {"username":"tai","passwordHash":null,"employeeId":null,"role":"OWNER","active":true},
+    {"username":"sample02","passwordHash":null,"employeeId":"NV002","role":"EMPLOYEE","active":true},
+    {"username":"sample03","passwordHash":null,"employeeId":"NV003","role":"EMPLOYEE","active":true},
+    {"username":"sample04","passwordHash":null,"employeeId":"NV004","role":"EMPLOYEE","active":true},
+    {"username":"sample05","passwordHash":null,"employeeId":"NV005","role":"EMPLOYEE","active":true},
+    {"username":"sample06","passwordHash":null,"employeeId":"NV006","role":"EMPLOYEE","active":true},
+    {"username":"sample07","passwordHash":null,"employeeId":"NV007","role":"EMPLOYEE","active":true},
+    {"username":"sample08","passwordHash":null,"employeeId":"NV008","role":"EMPLOYEE","active":true},
+    {"username":"sample09","passwordHash":null,"employeeId":"NV009","role":"EMPLOYEE","active":true},
+    {"username":"sample10","passwordHash":null,"employeeId":"NV010","role":"EMPLOYEE","active":true}
+  ],
   "savedAt" : "2026-12-21T07:25:40.113105200Z",
   "stockItems" : [ {
     "id" : "SP01",

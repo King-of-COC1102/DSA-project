@@ -1,5 +1,8 @@
 package com.storeflow.domain.entity;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.time.Instant;
 import java.util.Objects;
 
@@ -39,7 +42,13 @@ public class StockItem {
      * @param updatedAt thời điểm khởi tạo (!= null)
      *
      */
-    public StockItem(String id, String name, String unit, long quantity, long minThreshold, Instant updatedAt) {
+    @JsonCreator
+    public StockItem(@JsonProperty("id") String id,
+                     @JsonProperty("name") String name,
+                     @JsonProperty("unit") String unit,
+                     @JsonProperty("quantity") long quantity,
+                     @JsonProperty("minThreshold") long minThreshold,
+                     @JsonProperty("updatedAt") Instant updatedAt) {
         this.id = Objects.requireNonNull(id, "id must not be null");
         this.name = Objects.requireNonNull(name, "name must not be null");
         this.unit = Objects.requireNonNull(unit, "unit must not be null");
@@ -72,6 +81,7 @@ public class StockItem {
      *
      * @return tỷ lệ thiếu hụt từ 0.0 đến 1.0; trả về 0.0 nếu hàng đang đủ hoặc vượt định mức
      */
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     public double getShortageRatio() {
         if (minThreshold <= 0 || quantity >= minThreshold) {
             return 0.0;

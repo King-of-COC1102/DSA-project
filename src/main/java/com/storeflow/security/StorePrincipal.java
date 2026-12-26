@@ -1,4 +1,5 @@
 package com.storeflow.security;
+import com.storeflow.domain.enums.Role;
 
-public class StorePrincipal {
+public record StorePrincipal(String username, String employeeId, Role role) {
 }

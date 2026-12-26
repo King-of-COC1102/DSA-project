@@ -199,7 +199,7 @@ public class HashTable<K, V> {
 
                 // Phát hiện thêm, xóa trong lúc duyệt
                 if (modCount != expectedModCount) {
-                    throw new ConcurrentModificationException();
+                    throw new ConcurrentModificationException("Đã có thay đổi !!!");
                 }
             }
         }

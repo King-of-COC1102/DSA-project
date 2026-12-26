@@ -41,7 +41,6 @@ com\storeflow\service\AttendanceService.class
 com\storeflow\dsa\LinkedQueue$Node.class
 com\storeflow\domain\entity\Employee.class
 com\storeflow\security\StoreUserDetailsService.class
-com\storeflow\persistence\SnapshotRepository.class
 com\storeflow\controller\SystemController.class
 com\storeflow\domain\Actor.class
 com\storeflow\domain\AttendanceKey.class

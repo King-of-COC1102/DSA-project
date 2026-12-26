@@ -8,13 +8,16 @@ public class Account {
     /** Giá trị băm của mật khẩu, dùng để đối chiếu khi đăng nhập. */
     private String passwordHash;
     /** Mã liên kết tài khoản với hồ sơ nhân viên. */
-    private final String employeeId;
+    private String employeeId;
     /** Vai trò dùng để xác định quyền của tài khoản. */
     private Role role;
     /** Cho biết tài khoản đang được kích hoạt hay đã bị vô hiệu hóa. */
     private boolean active;
 
     /** Tạo tài khoản với thông tin đăng nhập, mã nhân viên, vai trò và trạng thái ban đầu. */
+
+    public Account(){}
+
     public Account(String username,
                    String passwordHash,
                    String employeeId,
@@ -47,19 +50,24 @@ public class Account {
         this.username = username;
     }
 
+    /** Đặt mã nhân viên. */
+    public void setEmployeeId(String employeeId) {
+        this.employeeId = employeeId;
+    }
+
     /** Trả về mã nhân viên để tra cứu hồ sơ liên kết với tài khoản. */
     public String getEmployeeId() {
         return employeeId;
     }
 
-    /** Trả về vai trò hiện tại của tài khoản. */
-    public Role getRole() {
-        return role;
-    }
-
     /** Gán vai trò mới cho tài khoản. */
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    /** Trả về vai trò hiện tại của tài khoản. */
+    public Role getRole() {
+        return role;
     }
 
     /** Kiểm tra tài khoản có đang được kích hoạt hay không. */
@@ -74,3 +82,4 @@ public class Account {
 
 
 }
+

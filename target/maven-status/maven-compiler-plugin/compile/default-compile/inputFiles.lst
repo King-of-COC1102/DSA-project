@@ -39,7 +39,6 @@ D:\code\Intelli J\DSA-storeflow\src\main\java\com\storeflow\dto\SubmitCountReque
 D:\code\Intelli J\DSA-storeflow\src\main\java\com\storeflow\exception\DomainException.java
 D:\code\Intelli J\DSA-storeflow\src\main\java\com\storeflow\exception\GlobalExceptionHandler.java
 D:\code\Intelli J\DSA-storeflow\src\main\java\com\storeflow\persistence\JsonSnapshotRepository.java
-D:\code\Intelli J\DSA-storeflow\src\main\java\com\storeflow\persistence\SnapshotRepository.java
 D:\code\Intelli J\DSA-storeflow\src\main\java\com\storeflow\persistence\StoreSnapshot.java
 D:\code\Intelli J\DSA-storeflow\src\main\java\com\storeflow\repository\AccountRepository.java
 D:\code\Intelli J\DSA-storeflow\src\main\java\com\storeflow\repository\AttendanceRepository.java
